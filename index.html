@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL London Beauty | Premium Beauty Salon in East Dulwich, London</title>
+    <meta name="description" content="SL London Beauty - A premium women-owned, LGBTQ+ friendly beauty salon in East Dulwich, London. Nails, lashes, brows, facials & more.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: { 50:'#FFF5F5',100:'#FFE8E8',200:'#FFD1D1',300:'#FFB4B4',400:'#F090A0',500:'#E07080',600:'#C05060',700:'#A04050',800:'#803040',900:'#602030' },
+                        champagne: { 50:'#FFFBF5',100:'#FFF5E6',200:'#FFE8CC',300:'#F5D9B3',400:'#E8C89A',500:'#D4A574',600:'#C09060',700:'#A07040',800:'#805020',900:'#603010' },
+                        gold: { 50:'#FFFBF0',100:'#FFF5D9',200:'#FFE6B3',300:'#FFD780',400:'#F0C040',500:'#D4A017',600:'#B8860B',700:'#996600',800:'#774400',900:'#553300' },
+                        cream: { 50:'#FFFAF5',100:'#FFF5EB',200:'#F5EBE0',300:'#EBE0D5',400:'#D5C5B5',500:'#C0AFA0',600:'#A09080',700:'#807060',800:'#605040',900:'#403020' },
+                    },
+                    fontFamily: { display: ['Playfair Display','serif'], body: ['Inter','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .gold-text {
+            background: linear-gradient(90deg, #D4A017 0%, #FFD780 25%, #D4A017 50%, #FFD780 75%, #D4A017 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+        @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 70% { transform: scale(1); } }
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .service-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(212,160,23,0.15); }
+        .gallery-item { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item img { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .testimonial-card { transition: all 0.3s ease; }
+        .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+        .navbar-scrolled { background: rgba(255,255,255,0.95) !important; backdrop-filter: blur(20px); box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .navbar-scrolled .nav-link { color: #1a1a1a !important; }
+        .navbar-scrolled .logo-text { color: #1a1a1a !important; }
+        .navbar-scrolled .logo-sub { color: #6b6b6b !important; }
+        .btn-glow { position: relative; overflow: hidden; }
+        .btn-glow::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s; }
+        .btn-glow:hover::before { left: 100%; }
+        .section-divider { width: 80px; height: 3px; background: linear-gradient(90deg, #D4A017, #FFD780, #D4A017); border-radius: 2px; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF5F5; }
+        ::-webkit-scrollbar-thumb { background: #D4A017; border-radius: 4px; }
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+        .mobile-menu.active { transform: translateX(0); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .stagger-children > * { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .stagger-children.active > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+        .stagger-children.active > *:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+        .price-tag { position: relative; display: inline-block; }
+        .price-tag::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #D4A017, transparent); }
+        .hero-overlay { background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.5) 100%); }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg group-hover:shadow-gold-300/50 transition-shadow">
+                    <span class="text-white font-display font-bold text-lg">SL</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="logo-text text-white font-display text-xl font-semibold tracking-wide transition-colors">SL London Beauty</span>
+                    <span class="logo-sub text-white/70 text-xs tracking-[0.2em] uppercase transition-colors">Est. 2018</span>
+                </div>
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#home" class="nav-link text-white/90 hover:text-gold-400 transition-colors text-sm font-medium tracking-wide">Home</a>
+                <a href="#services" class="nav-link text-white/90 hover:text-gold-400 transition-colors text-sm font-medium tracking-wide">Services</a>
+                <a href="#gallery" class="nav-link text-white/90 hover:text-gold-400 transition-colors text-sm font-medium tracking-wide">Gallery</a>
+                <a href="#about" class="nav-link text-white/90 hover:text-gold-400 transition-colors text-sm font-medium tracking-wide">About</a>
+                <a href="#testimonials" class="nav-link text-white/90 hover:text-gold-400 transition-colors text-sm font-medium tracking-wide">Reviews</a>
+                <a href="#contact" class="nav-link text-white/90 hover:text-gold-400 transition-colors text-sm font-medium tracking-wide">Contact</a>
+            </div>
+            <div class="hidden lg:block">
+                <a href="tel:+447305107284" class="btn-glow inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white px-6 py-3 rounded-full font-medium text-sm shadow-lg shadow-gold-500/30 hover:shadow-gold-500/50 transition-all hover:-translate-y-0.5">
+                    <i class="fas fa-calendar-check"></i> Book Now
+                </a>
+            </div>
+            <button id="menuBtn" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-white shadow-2xl z-50 lg:hidden">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-10">
+                <span class="font-display text-xl font-semibold text-gray-900">Menu</span>
+                <button id="closeMenu" class="text-gray-500 hover:text-gray-900 transition-colors"><i class="fas fa-times text-2xl"></i></button>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="#home" class="mobile-link text-gray-700 hover:text-gold-600 transition-colors text-lg font-medium py-2 border-b border-gray-100">Home</a>
+                <a href="#services" class="mobile-link text-gray-700 hover:text-gold-600 transition-colors text-lg font-medium py-2 border-b border-gray-100">Services</a>
+                <a href="#gallery" class="mobile-link text-gray-700 hover:text-gold-600 transition-colors text-lg font-medium py-2 border-b border-gray-100">Gallery</a>
+                <a href="#about" class="mobile-link text-gray-700 hover:text-gold-600 transition-colors text-lg font-medium py-2 border-b border-gray-100">About Us</a>
+                <a href="#testimonials" class="mobile-link text-gray-700 hover:text-gold-600 transition-colors text-lg font-medium py-2 border-b border-gray-100">Reviews</a>
+                <a href="#contact" class="mobile-link text-gray-700 hover:text-gold-600 transition-colors text-lg font-medium py-2 border-b border-gray-100">Contact</a>
+            </div>
+            <div class="mt-8">
+                <a href="tel:+447305107284" class="btn-glow w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white px-6 py-4 rounded-full font-medium shadow-lg">
+                    <i class="fas fa-phone"></i> Call to Book
+                </a>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-100">
+                <p class="text-sm text-gray-500 mb-2"><i class="fas fa-map-marker-alt mr-2 text-gold-500"></i>105 Grove Vale, East Dulwich</p>
+                <p class="text-sm text-gray-500"><i class="fas fa-phone mr-2 text-gold-500"></i>+44 7305 107284</p>
+            </div>
+        </div>
+    </div>
+    <div id="menuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+</nav>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80" alt="Beauty Salon Interior" class="w-full h-full object-cover">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="absolute inset-0 opacity-10" style="background-image: url(&#39;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&#39;);"></div>
+    </div>
+    <div class="absolute top-20 left-10 w-32 h-32 rounded-full bg-gold-400/10 blur-3xl float-animation"></div>
+    <div class="absolute bottom-20 right-10 w-48 h-48 rounded-full bg-blush-400/10 blur-3xl float-animation" style="animation-delay:1s;"></div>
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+        <div class="fade-in-up">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-5 py-2 mb-8">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-white/90 text-sm font-medium tracking-wide">Open Today - Walk-ins Welcome</span>
+            </div>
+        </div>
+        <h1 class="fade-in-up delay-100 font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-white font-semibold leading-tight mb-6">
+            Where Beauty<br><span class="gold-text italic">Meets Elegance</span>
+        </h1>
+        <p class="fade-in-up delay-200 text-white/80 text-lg sm:text-xl md:text-2xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+            A women-owned, LGBTQ+ friendly sanctuary in the heart of East Dulwich. Premium beauty treatments tailored just for you.
+        </p>
+        <div class="fade-in-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+            <a href="tel:+447305107284" class="btn-glow inline-flex items-center gap-3 bg-gradient-to-r from-gold-500 to-gold-600 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-xl shadow-gold-500/30 hover:shadow-gold-500/50 transition-all hover:-translate-y-1">
+                <i class="fas fa-calendar-check"></i> Book Your Appointment
+            </a>
+            <a href="#services" class="inline-flex items-center gap-2 text-white border-2 border-white/30 hover:border-white/60 px-8 py-4 rounded-full font-medium transition-all hover:bg-white/10">
+                <i class="fas fa-sparkles"></i> Explore Services
+            </a>
+        </div>
+        <div class="fade-in-up delay-400 flex flex-wrap items-center justify-center gap-4">
+            <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 border border-white/10">
+                <i class="fas fa-venus text-blush-300"></i><span class="text-white/80 text-sm">Women Owned</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 border border-white/10">
+                <i class="fas fa-heart text-red-400 heartbeat"></i><span class="text-white/80 text-sm">LGBTQ+ Friendly</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 border border-white/10">
+                <i class="fas fa-star text-gold-400"></i><span class="text-white/80 text-sm">5-Star Rated</span>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span class="text-white/50 text-xs tracking-widest uppercase">Scroll</span>
+        <i class="fas fa-chevron-down text-white/50"></i>
+    </div>
+</section>
+
+<!-- ==================== FEATURES BAR ==================== -->
+<section class="bg-gradient-to-r from-blush-50 via-cream-50 to-champagne-50 py-8 border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="flex items-center gap-3 justify-center">
+                <div class="w-12 h-12 rounded-full bg-gold-100 flex items-center justify-center"><i class="fas fa-certificate text-gold-600 text-lg"></i></div>
+                <div><p class="font-semibold text-gray-900 text-sm">Certified Experts</p><p class="text-gray-500 text-xs">Fully Qualified</p></div>
+            </div>
+            <div class="flex items-center gap-3 justify-center">
+                <div class="w-12 h-12 rounded-full bg-blush-100 flex items-center justify-center"><i class="fas fa-leaf text-blush-600 text-lg"></i></div>
+                <div><p class="font-semibold text-gray-900 text-sm">Premium Products</p><p class="text-gray-500 text-xs">Cruelty-Free</p></div>
+            </div>
+            <div class="flex items-center gap-3 justify-center">
+                <div class="w-12 h-12 rounded-full bg-champagne-100 flex items-center justify-center"><i class="fas fa-clock text-champagne-700 text-lg"></i></div>
+                <div><p class="font-semibold text-gray-900 text-sm">Flexible Hours</p><p class="text-gray-500 text-xs">7 Days a Week</p></div>
+            </div>
+            <div class="flex items-center gap-3 justify-center">
+                <div class="w-12 h-12 rounded-full bg-gold-100 flex items-center justify-center"><i class="fas fa-gem text-gold-600 text-lg"></i></div>
+                <div><p class="font-semibold text-gray-900 text-sm">Luxury Experience</p><p class="text-gray-500 text-xs">At Every Visit</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SERVICES SECTION ==================== -->
+<section id="services" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <div class="section-divider mx-auto mb-6"></div>
+            <h2 class="font-display text-4xl sm:text-5xl text-gray-900 font-semibold mb-4">Our Services</h2>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Indulge in our curated selection of premium beauty treatments, designed to enhance your natural beauty.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children" id="servicesGrid">
+            <div class="service-card bg-gradient-to-br from-blush-50 to-white rounded-2xl p-8 border border-blush-100/50 hover:border-gold-300/50">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blush-200 to-blush-300 flex items-center justify-center mb-6"><i class="fas fa-hand-sparkles text-blush-700 text-2xl"></i></div>
+                <h3 class="font-display text-2xl text-gray-900 font-semibold mb-3">Nail Services</h3>
+                <p class="text-gray-500 text-sm mb-6 leading-relaxed">From classic manicures to intricate nail art, gel extensions, and spa pedicures.</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Classic Manicure</span><span class="price-tag font-semibold text-gold-600">£25</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Gel Manicure</span><span class="price-tag font-semibold text-gold-600">£35</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Nail Art (per nail)</span><span class="price-tag font-semibold text-gold-600">£3+</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Spa Pedicure</span><span class="price-tag font-semibold text-gold-600">£40</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Gel Extensions</span><span class="price-tag font-semibold text-gold-600">£45</span></li>
+                </ul>
+                <a href="tel:+447305107284" class="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-medium text-sm transition-colors">Book this service <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="service-card bg-gradient-to-br from-champagne-50 to-white rounded-2xl p-8 border border-champagne-100/50 hover:border-gold-300/50">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-champagne-200 to-champagne-300 flex items-center justify-center mb-6"><i class="fas fa-eye text-champagne-800 text-2xl"></i></div>
+                <h3 class="font-display text-2xl text-gray-900 font-semibold mb-3">Lashes & Brows</h3>
+                <p class="text-gray-500 text-sm mb-6 leading-relaxed">Frame your face with perfectly sculpted brows and luscious lashes.</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Classic Lash Extensions</span><span class="price-tag font-semibold text-gold-600">£55</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Hybrid Lash Extensions</span><span class="price-tag font-semibold text-gold-600">£65</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Volume Lash Extensions</span><span class="price-tag font-semibold text-gold-600">£75</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Brow Shape & Tint</span><span class="price-tag font-semibold text-gold-600">£25</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Brow Lamination</span><span class="price-tag font-semibold text-gold-600">£45</span></li>
+                </ul>
+                <a href="tel:+447305107284" class="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-medium text-sm transition-colors">Book this service <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="service-card bg-gradient-to-br from-cream-50 to-white rounded-2xl p-8 border border-cream-200/50 hover:border-gold-300/50">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-cream-200 to-cream-300 flex items-center justify-center mb-6"><i class="fas fa-spa text-cream-700 text-2xl"></i></div>
+                <h3 class="font-display text-2xl text-gray-900 font-semibold mb-3">Facial Treatments</h3>
+                <p class="text-gray-500 text-sm mb-6 leading-relaxed">Rejuvenate your skin with our bespoke facial treatments using premium skincare.</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Express Facial (30min)</span><span class="price-tag font-semibold text-gold-600">£35</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Deep Cleansing Facial</span><span class="price-tag font-semibold text-gold-600">£55</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Anti-Ageing Facial</span><span class="price-tag font-semibold text-gold-600">£70</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Hydrating Glow Facial</span><span class="price-tag font-semibold text-gold-600">£60</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Microdermabrasion</span><span class="price-tag font-semibold text-gold-600">£65</span></li>
+                </ul>
+                <a href="tel:+447305107284" class="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-medium text-sm transition-colors">Book this service <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="service-card bg-gradient-to-br from-blush-50/50 to-white rounded-2xl p-8 border border-blush-100/50 hover:border-gold-300/50">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blush-100 to-blush-200 flex items-center justify-center mb-6"><i class="fas fa-feather-alt text-blush-600 text-2xl"></i></div>
+                <h3 class="font-display text-2xl text-gray-900 font-semibold mb-3">Waxing & Hair Removal</h3>
+                <p class="text-gray-500 text-sm mb-6 leading-relaxed">Smooth, silky skin with our gentle waxing services using premium warm wax.</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Eyebrow Wax</span><span class="price-tag font-semibold text-gold-600">£12</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Underarm Wax</span><span class="price-tag font-semibold text-gold-600">£15</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Half Leg Wax</span><span class="price-tag font-semibold text-gold-600">£25</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Full Leg Wax</span><span class="price-tag font-semibold text-gold-600">£40</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Brazilian/Hollywood</span><span class="price-tag font-semibold text-gold-600">£35</span></li>
+                </ul>
+                <a href="tel:+447305107284" class="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-medium text-sm transition-colors">Book this service <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="service-card bg-gradient-to-br from-champagne-50/50 to-white rounded-2xl p-8 border border-champagne-100/50 hover:border-gold-300/50">
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-champagne-100 to-champagne-200 flex items-center justify-center mb-6"><i class="fas fa-magic text-champagne-700 text-2xl"></i></div>
+                <h3 class="font-display text-2xl text-gray-900 font-semibold mb-3">Makeup Artistry</h3>
+                <p class="text-gray-500 text-sm mb-6 leading-relaxed">From everyday glam to special occasions, our makeup artists create stunning looks.</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Everyday Makeup</span><span class="price-tag font-semibold text-gold-600">£40</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Evening/Glam Makeup</span><span class="price-tag font-semibold text-gold-600">£55</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Bridal Makeup (Trial)</span><span class="price-tag font-semibold text-gold-600">£80</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Bridal Makeup (Day)</span><span class="price-tag font-semibold text-gold-600">£150</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Makeup Lesson (1hr)</span><span class="price-tag font-semibold text-gold-600">£60</span></li>
+                </ul>
+                <a href="tel:+447305107284" class="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-medium text-sm transition-colors">Book this service <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+            <div class="service-card bg-gradient-to-br from-gold-50 to-white rounded-2xl p-8 border border-gold-200/50 hover:border-gold-400/50 relative overflow-hidden">
+                <div class="absolute top-4 right-4 bg-gradient-to-r from-gold-400 to-gold-500 text-white text-xs font-bold px-3 py-1 rounded-full">POPULAR</div>
+                <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-gold-200 to-gold-300 flex items-center justify-center mb-6"><i class="fas fa-gift text-gold-700 text-2xl"></i></div>
+                <h3 class="font-display text-2xl text-gray-900 font-semibold mb-3">Pamper Packages</h3>
+                <p class="text-gray-500 text-sm mb-6 leading-relaxed">The ultimate indulgence. Combine treatments and save with our curated packages.</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Glow Up (Facial + Mani)</span><span class="price-tag font-semibold text-gold-600">£75</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Date Night Ready</span><span class="price-tag font-semibold text-gold-600">£85</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Bride-to-Be Package</span><span class="price-tag font-semibold text-gold-600">£200</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Full Day Pamper</span><span class="price-tag font-semibold text-gold-600">£150</span></li>
+                    <li class="flex items-center justify-between text-sm"><span class="text-gray-600">Gift Voucher</span><span class="price-tag font-semibold text-gold-600">£25-£200</span></li>
+                </ul>
+                <a href="tel:+447305107284" class="inline-flex items-center gap-2 text-gold-600 hover:text-gold-700 font-medium text-sm transition-colors">Book this service <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+        </div>
+        <div class="mt-12 text-center">
+            <p class="text-gray-400 text-sm italic"><i class="fas fa-info-circle mr-2"></i>Prices may vary based on hair length, complexity, and product choice. Please call for a personalised quote.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== GALLERY SECTION ==================== -->
+<section id="gallery" class="py-20 lg:py-28 bg-gradient-to-b from-blush-50/30 to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <div class="section-divider mx-auto mb-6"></div>
+            <h2 class="font-display text-4xl sm:text-5xl text-gray-900 font-semibold mb-4">Our Portfolio</h2>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">A glimpse into the artistry and care we bring to every client.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 stagger-children" id="galleryGrid">
+            <div class="gallery-item rounded-xl overflow-hidden aspect-square cursor-pointer group relative">
+                <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" alt="Nail Art Design" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Intricate Nail Art</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-[3/4] cursor-pointer group relative md:row-span-2">
+                <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80" alt="Lash Extensions" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Lash Extensions</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-square cursor-pointer group relative">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&q=80" alt="Facial Treatment" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Relaxing Facial</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-square cursor-pointer group relative">
+                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80" alt="Gel Nails" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Gel Manicure</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-square cursor-pointer group relative">
+                <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?w=600&q=80" alt="Brow Shaping" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Brow Perfection</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-[3/4] cursor-pointer group relative md:row-span-2">
+                <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=600&q=80" alt="Makeup Application" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Bridal Makeup</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-square cursor-pointer group relative">
+                <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=600&q=80" alt="Salon Interior" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Our Salon</span></div>
+            </div>
+            <div class="gallery-item rounded-xl overflow-hidden aspect-square cursor-pointer group relative">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Skincare Products" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4"><span class="text-white font-medium text-sm">Premium Products</span></div>
+            </div>
+        </div>
+        <div class="mt-12 text-center">
+            <a href="#" class="inline-flex items-center gap-3 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 text-white px-8 py-4 rounded-full font-medium shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
+                <i class="fab fa-instagram text-xl"></i> Follow Us on Instagram
+            </a>
+            <p class="mt-3 text-gray-400 text-sm">@sllondonbeauty</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ABOUT SECTION ==================== -->
+<section id="about" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-blush-50 blur-3xl opacity-50"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-champagne-50 blur-3xl opacity-50"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative reveal">
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80" alt="SL London Beauty Salon Team" class="w-full h-[500px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-white rounded-xl shadow-xl p-6 max-w-xs border border-cream-100">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-gold-400 to-gold-500 flex items-center justify-center text-white font-display text-2xl font-bold">6+</div>
+                        <div><p class="font-semibold text-gray-900">Years of</p><p class="text-gold-600 font-display text-lg">Excellence</p></div>
+                    </div>
+                </div>
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-gold-300/30 rounded-2xl -z-10"></div>
+            </div>
+            <div class="reveal">
+                <div class="section-divider mb-6"></div>
+                <h2 class="font-display text-4xl sm:text-5xl text-gray-900 font-semibold mb-6">Our Story</h2>
+                <div class="space-y-5 text-gray-600 leading-relaxed">
+                    <p class="text-lg">Founded in 2018, <strong class="text-gray-900">SL London Beauty</strong> began as a dream to create a welcoming, inclusive space where everyone could feel beautiful and pampered.</p>
+                    <p>Nestled in the heart of <strong class="text-gray-900">East Dulwich, South London</strong>, our salon has grown from a small studio into a beloved local destination for premium beauty treatments.</p>
+                    <p>We are proudly <strong class="text-gray-900">women-owned and LGBTQ+ friendly</strong>. Our team of certified beauty therapists brings years of expertise, creativity, and genuine care to every appointment.</p>
+                    <p>Whether you are preparing for a special occasion, maintaining your self-care routine, or simply treating yourself, we are here to make you look and feel your absolute best.</p>
+                </div>
+                <div class="mt-8 grid grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-blush-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-heart text-blush-500"></i></div>
+                        <div><h4 class="font-semibold text-gray-900 text-sm">Inclusive Space</h4><p class="text-gray-500 text-xs mt-1">Everyone is welcome here</p></div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-champagne-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-leaf text-champagne-600"></i></div>
+                        <div><h4 class="font-semibold text-gray-900 text-sm">Clean Beauty</h4><p class="text-gray-500 text-xs mt-1">Cruelty-free products</p></div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gold-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-award text-gold-600"></i></div>
+                        <div><h4 class="font-semibold text-gray-900 text-sm">Expert Team</h4><p class="text-gray-500 text-xs mt-1">Fully certified therapists</p></div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-cream-100 flex items-center justify-center flex-shrink-0"><i class="fas fa-smile text-cream-700"></i></div>
+                        <div><h4 class="font-semibold text-gray-900 text-sm">Personalised Care</h4><p class="text-gray-500 text-xs mt-1">Tailored to your needs</p></div>
+                    </div>
+                </div>
+                <div class="mt-10">
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-gray-900 text-white px-8 py-4 rounded-full font-medium hover:bg-gray-800 transition-colors">
+                        Visit Our Salon <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS SECTION ==================== -->
+<section id="testimonials" class="py-20 lg:py-28 bg-gradient-to-b from-cream-50/50 to-blush-50/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <div class="section-divider mx-auto mb-6"></div>
+            <h2 class="font-display text-4xl sm:text-5xl text-gray-900 font-semibold mb-4">Client Love</h2>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">Don't just take our word for it — hear what our clients have to say.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children" id="testimonialsGrid">
+            <div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm border border-cream-100">
+                <div class="flex items-center gap-1 mb-4">
+                    <i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed italic">"Absolutely love this salon! The girls are so talented and welcoming. My gel nails last for weeks and the lash extensions are flawless. Best beauty spot in East Dulwich!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blush-300 to-blush-400 flex items-center justify-center text-white font-semibold">SK</div>
+                    <div><p class="font-semibold text-gray-900 text-sm">Sarah K.</p><p class="text-gray-400 text-xs">Regular Client - 2 years</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm border border-cream-100">
+                <div class="flex items-center gap-1 mb-4">
+                    <i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed italic">"As a trans woman, finding a salon where I feel completely comfortable is everything. SL London Beauty is that safe, affirming space. The team is incredible and the facials are divine."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-champagne-300 to-champagne-400 flex items-center justify-center text-white font-semibold">JM</div>
+                    <div><p class="font-semibold text-gray-900 text-sm">Jessica M.</p><p class="text-gray-400 text-xs">Regular Client - 1 year</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm border border-cream-100">
+                <div class="flex items-center gap-1 mb-4">
+                    <i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed italic">"Had my bridal makeup done here and I have never felt more beautiful. The attention to detail was amazing and they made the whole morning so relaxing. Highly recommend!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-300 to-gold-400 flex items-center justify-center text-white font-semibold">ER</div>
+                    <div><p class="font-semibold text-gray-900 text-sm">Emily R.</p><p class="text-gray-400 text-xs">Bridal Client</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm border border-cream-100">
+                <div class="flex items-center gap-1 mb-4">
+                    <i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star-half-alt text-gold-400 text-sm"></i>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed italic">"The brow lamination completely transformed my look. I've been coming here monthly for over a year now. The salon is always spotless and the staff are genuinely lovely."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blush-200 to-blush-300 flex items-center justify-center text-white font-semibold">LT</div>
+                    <div><p class="font-semibold text-gray-900 text-sm">Lisa T.</p><p class="text-gray-400 text-xs">Regular Client - 1.5 years</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm border border-cream-100">
+                <div class="flex items-center gap-1 mb-4">
+                    <i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed italic">"Bought a gift voucher for my mum's birthday and she had the most wonderful pamper day. She came back raving about the facial and massage. Will definitely be back!"</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cream-300 to-cream-400 flex items-center justify-center text-white font-semibold">AO</div>
+                    <div><p class="font-semibold text-gray-900 text-sm">Alex O.</p><p class="text-gray-400 text-xs">Gift Voucher Buyer</p></div>
+                </div>
+            </div>
+            <div class="testimonial-card bg-white rounded-2xl p-8 shadow-sm border border-cream-100">
+                <div class="flex items-center gap-1 mb-4">
+                    <i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i><i class="fas fa-star text-gold-400 text-sm"></i>
+                </div>
+                <p class="text-gray-600 mb-6 leading-relaxed italic">"The nail art here is next level! I showed them a Pinterest design and they recreated it perfectly. The salon has such a warm, friendly vibe. My go-to place in South London."</p>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-champagne-200 to-champagne-300 flex items-center justify-center text-white font-semibold">MP</div>
+                    <div><p class="font-semibold text-gray-900 text-sm">Maya P.</p><p class="text-gray-400 text-xs">Regular Client - 3 years</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-8">
+            <div class="flex items-center gap-2 text-gray-400"><i class="fab fa-google text-xl"></i><span class="text-sm">Google Reviews</span></div>
+            <div class="flex items-center gap-2 text-gray-400"><i class="fab fa-yelp text-xl"></i><span class="text-sm">Yelp</span></div>
+            <div class="flex items-center gap-2 text-gray-400"><i class="fab fa-tripadvisor text-xl"></i><span class="text-sm">TripAdvisor</span></div>
+            <div class="flex items-center gap-2 text-gray-400"><i class="fas fa-certificate text-xl"></i><span class="text-sm">Treatwell</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CONTACT & LOCATION SECTION ==================== -->
+<section id="contact" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 reveal">
+            <div class="section-divider mx-auto mb-6"></div>
+            <h2 class="font-display text-4xl sm:text-5xl text-gray-900 font-semibold mb-4">Visit Us</h2>
+            <p class="text-gray-500 text-lg max-w-2xl mx-auto">We would love to welcome you to our salon. Drop by or book your appointment today.</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12">
+            <div class="reveal">
+                <div class="bg-gradient-to-br from-blush-50 to-cream-50 rounded-2xl p-8 lg:p-10 border border-blush-100/50">
+                    <h3 class="font-display text-2xl text-gray-900 font-semibold mb-8">Get in Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-gold-500 text-lg"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Address</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">105 Grove Vale<br>East Dulwich Road<br>London SE22 8EN</p>
+                                <a href="https://maps.google.com/?q=105+Grove+Vale,+East+Dulwich,+London+SE22+8EN" target="_blank" class="inline-flex items-center gap-1 text-gold-600 hover:text-gold-700 text-sm mt-2 font-medium">Get Directions <i class="fas fa-external-link-alt text-xs"></i></a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-gold-500 text-lg"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Phone</h4>
+                                <a href="tel:+447305107284" class="text-gray-600 text-sm hover:text-gold-600 transition-colors">+44 7305 107284</a>
+                                <p class="text-gray-400 text-xs mt-1">Call or WhatsApp to book</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-gold-500 text-lg"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Email</h4>
+                                <a href="mailto:hello@sllondonbeauty.com" class="text-gray-600 text-sm hover:text-gold-600 transition-colors">hello@sllondonbeauty.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white shadow-sm flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-gold-500 text-lg"></i></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-1">Opening Hours</h4>
+                                <ul class="text-gray-600 text-sm space-y-1">
+                                    <li class="flex justify-between"><span>Monday</span><span class="text-gray-400">Closed</span></li>
+                                    <li class="flex justify-between"><span>Tuesday - Friday</span><span>9:00 AM - 7:00 PM</span></li>
+                                    <li class="flex justify-between"><span>Saturday</span><span>9:00 AM - 6:00 PM</span></li>
+                                    <li class="flex justify-between"><span>Sunday</span><span>10:00 AM - 4:00 PM</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-blush-100">
+                        <h4 class="font-semibold text-gray-900 mb-4">Follow Us</h4>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-gold-500 hover:shadow-md transition-all"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-gold-500 hover:shadow-md transition-all"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-gold-500 hover:shadow-md transition-all"><i class="fab fa-tiktok"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-600 hover:text-gold-500 hover:shadow-md transition-all"><i class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="bg-gradient-to-br from-champagne-50 to-cream-50 rounded-2xl p-8 lg:p-10 border border-champagne-100/50 h-full">
+                    <h3 class="font-display text-2xl text-gray-900 font-semibold mb-6">Send Us a Message</h3>
+                    <form class="space-y-5" onsubmit="event.preventDefault(); alert('Thank you for your message! We will get back to you soon.');">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-gold-400 focus:ring-2 focus:ring-gold-100 outline-none transition-all bg-white" placeholder="Jane" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-gold-400 focus:ring-2 focus:ring-gold-100 outline-none transition-all bg-white" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-gold-400 focus:ring-2 focus:ring-gold-100 outline-none transition-all bg-white" placeholder="jane@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-gold-400 focus:ring-2 focus:ring-gold-100 outline-none transition-all bg-white" placeholder="+44 7XXX XXXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Service Interested In</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-gold-400 focus:ring-2 focus:ring-gold-100 outline-none transition-all bg-white">
+                                <option value="">Select a service...</option>
+                                <option value="nails">Nail Services</option>
+                                <option value="lashes">Lashes & Brows</option>
+                                <option value="facial">Facial Treatments</option>
+                                <option value="waxing">Waxing & Hair Removal</option>
+                                <option value="makeup">Makeup Artistry</option>
+                                <option value="package">Pamper Packages</option>
+                                <option value="other">Other / Not Sure</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 rounded-xl border border-cream-300 focus:border-gold-400 focus:ring-2 focus:ring-gold-100 outline-none transition-all bg-white resize-none" placeholder="Tell us what you are looking for..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-glow w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-white px-8 py-4 rounded-full font-medium shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Google Maps Embed -->
+        <div class="mt-12 reveal">
+            <div class="rounded-2xl overflow-hidden shadow-lg border border-cream-200" style="height: 400px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2485.0!2d-0.073!3d51.46!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487603c0d0f0e0e1%3A0x0!2zMTA1IEdyb3ZlIFZhbGUsIEVhc3QgRHVsd2ljaCwgTG9uZG9uIFNFMjIgOEVO!5e0!3m2!1sen!2suk!4v1" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <p class="text-center text-gray-400 text-sm mt-4">
+                <i class="fas fa-info-circle mr-2"></i>
+                Replace the iframe src with your actual Google Maps embed link for precise location
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center">
+                        <span class="text-white font-display font-bold text-lg">SL</span>
+                    </div>
+                    <span class="font-display text-xl font-semibold">SL London Beauty</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">A premium women-owned, LGBTQ+ friendly beauty salon in the heart of East Dulwich, London.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-gold-400 hover:bg-white/20 transition-all"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-gold-400 hover:bg-white/20 transition-all"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-gold-400 hover:bg-white/20 transition-all"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-400 hover:text-gold-400 hover:bg-white/20 transition-all"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-display text-lg font-semibold mb-6">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Home</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Services</a></li>
+                    <li><a href="#gallery" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Gallery</a></li>
+                    <li><a href="#about" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">About Us</a></li>
+                    <li><a href="#testimonials" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Reviews</a></li>
+                    <li><a href="#contact" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-display text-lg font-semibold mb-6">Services</h4>
+                <ul class="space-y-3">
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Nail Services</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Lashes & Brows</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Facial Treatments</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Waxing</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Makeup Artistry</a></li>
+                    <li><a href="#services" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">Pamper Packages</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-display text-lg font-semibold mb-6">Contact</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-map-marker-alt text-gold-500 mt-1"></i>
+                        <span class="text-gray-400 text-sm">105 Grove Vale, East Dulwich<br>London SE22 8EN</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-phone text-gold-500"></i>
+                        <a href="tel:+447305107284" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">+44 7305 107284</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-envelope text-gold-500"></i>
+                        <a href="mailto:hello@sllondonbeauty.com" class="text-gray-400 hover:text-gold-400 transition-colors text-sm">hello@sllondonbeauty.com</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-clock text-gold-500"></i>
+                        <span class="text-gray-400 text-sm">Tue-Sat: 9am-7pm<br>Sun: 10am-4pm</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-gray-500 text-sm">&copy; SL London Beauty. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="#" class="text-gray-500 hover:text-gold-400 transition-colors text-sm">Privacy Policy</a>
+                <a href="#" class="text-gray-500 hover:text-gold-400 transition-colors text-sm">Terms of Service</a>
+                <a href="#" class="text-gray-500 hover:text-gold-400 transition-colors text-sm">Cookie Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('navbar-scrolled');
+        } else {
+            navbar.classList.remove('navbar-scrolled');
+        }
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function openMenu() {
+        mobileMenu.classList.add('active');
+        menuOverlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenuFn() {
+        mobileMenu.classList.remove('active');
+        menuOverlay.classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    closeMenuBtn.addEventListener('click', closeMenuFn);
+    menuOverlay.addEventListener('click', closeMenuFn);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenuFn));
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const staggerElements = document.querySelectorAll('.stagger-children');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+    staggerElements.forEach(el => revealObserver.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Active nav link highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('text-gold-500');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('text-gold-500');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
